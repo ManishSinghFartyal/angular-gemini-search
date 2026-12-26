@@ -1,0 +1,7 @@
+services:
+  web:
+    build: .
+    ports: ["127.0.0.1:4200:4200"]   # only your own computer can open it
+    env_file:
+      - path: .env
+        required: false

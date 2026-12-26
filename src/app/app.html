@@ -1,0 +1,37 @@
+<main class="container py-5">
+  <h1 class="text-center mb-4">AI Search</h1>
+  <div class="input-group input-group-lg mb-3">
+    <input #box class="form-control" placeholder="Try: budget laptops" aria-label="Search"
+           (keyup.enter)="search(box.value)">
+    <button class="btn btn-primary" [disabled]="loading()" (click)="search(box.value)">Search</button>
+  </div>
+
+  @if (loading()) { <div class="text-center"><div class="spinner-border text-primary" role="status"></div></div> }
+  @if (error()) { <div class="alert alert-danger">{{ error() }}</div> }
+  @if (items().length) {
+    <div class="alert alert-warning small">AI-generated details. Prices and opinions may be wrong, so verify them.</div>
+  }
+
+  <div class="row g-4">
+    @for (item of items(); track $index) {
+      <div class="col-md-6 col-lg-4">
+        <div class="card h-100 shadow-sm">
+          @if (item.image) { <img [src]="item.image" [alt]="item.name" class="card-img-top p-2"> }
+          <div class="card-body">
+            <h2 class="h5">{{ item.name }}</h2>
+            <p>{{ item.description }}</p>
+            <p class="small text-muted">Picture shows the product type, not this exact model.</p>
+            <p class="mb-1"><strong>Price:</strong> {{ item.price }}</p>
+            <p class="mb-1"><strong>Location:</strong> {{ item.location }}</p>
+            <p class="mb-1 text-success">Liked: {{ item.pros }}</p>
+            <p class="text-danger">Complaints: {{ item.cons }}</p>
+            <a class="btn btn-sm btn-outline-primary me-2" target="_blank" rel="noopener"
+               [href]="link('https://www.google.com/search?q=', item.name)">Web</a>
+            <a class="btn btn-sm btn-outline-secondary" target="_blank" rel="noopener"
+               [href]="link('https://www.google.com/search?q=reviews+', item.name)">Customer reviews</a>
+          </div>
+        </div>
+      </div>
+    }
+  </div>
+</main>
